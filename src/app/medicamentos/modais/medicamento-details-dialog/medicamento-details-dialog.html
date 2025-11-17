@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>Detalhes do Medicamento</h2>
+
+<mat-dialog-content class="dialog-content">
+  <p><strong>Nome Comercial:</strong> {{ data.nomeComercial }}</p>
+  <p><strong>Nome Genérico:</strong> {{ data.nomeGenerico }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-flat-button color="primary" (click)="fechar()">Fechar</button>
+</mat-dialog-actions>

@@ -1,0 +1,12 @@
+.dialog-content {
+  min-width: 250px;
+  margin-bottom: 16px;
+}
+
+.dialog-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+

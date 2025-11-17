@@ -1,1 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
+/* Import do tema Angular Material */
+
+/* Seus estilos atuais */
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 2.0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
