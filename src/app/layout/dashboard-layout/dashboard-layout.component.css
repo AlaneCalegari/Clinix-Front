@@ -1,0 +1,160 @@
+/* CONTAINER */
+.layout-container {
+  height: 100vh;
+}
+
+/* SIDENAV */
+.sidenav {
+  width: 240px;
+  background-color: #0f172a; /* azul hospitalar escuro */
+  color: #ffffff;
+}
+
+/* LOGO */
+.logo {
+  text-align: center;
+  padding: 20px;
+}
+
+.logo img {
+  width: 120px;
+}
+
+/* LISTA DO MENU */
+mat-nav-list {
+  margin-top: 8px;
+}
+
+/* ITENS DO MENU */
+a.mat-list-item {
+  color: #ffffff !important;
+  border-radius: 6px;
+  margin: 4px 8px;
+  font-weight: 500;
+}
+
+/* ÍCONES DO MENU */
+a.mat-list-item mat-icon {
+  color: #ffffff !important;
+}
+
+/* HOVER */
+a.mat-list-item:hover {
+  background-color: #2563eb; /* azul médio */
+}
+
+/* ITEM ATIVO */
+a.mat-list-item.active {
+  background-color: #2563eb; /* azul principal */
+  color: #ffffff;
+}
+
+/* TOOLBAR */
+.toolbar {
+  display: flex;
+  background-color: #2563eb; /* azul principal */
+  color: #ffffff;
+}
+
+/* ESPAÇADOR */
+.spacer {
+  flex: 1;
+}
+
+/* NOME DO USUÁRIO */
+.user-name {
+  margin-right: 16px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* BOTÃO SAIR (ÍCONE) */
+button[mat-icon-button] mat-icon {
+  color: #ffffff;
+}
+
+/* CONTEÚDO */
+.content {
+  padding: 24px;
+}
+
+
+
+
+
+
+/* ===== CORREÇÃO DEFINITIVA MENU LATERAL (MDC) ===== */
+
+/* Item inteiro */
+.mat-mdc-list-item {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Texto do item */
+.mat-mdc-list-item .mdc-list-item__primary-text {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Ícones */
+.mat-mdc-list-item mat-icon {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Hover */
+.mat-mdc-list-item:hover {
+  background-color: #1e3a8a !important;
+}
+
+/* Item ativo */
+.mat-mdc-list-item.active {
+  background-color: #2563eb !important;
+}
+
+.mat-mdc-list-item.active .mdc-list-item__primary-text,
+.mat-mdc-list-item.active mat-icon {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ===== TEXTO DO MENU LATERAL EM BRANCO (MDC) ===== */
+
+/* Texto: Dashboard / Medicamentos / Usuários */
+.mat-mdc-list-item .mdc-list-item__primary-text {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Ícones do menu */
+.mat-mdc-list-item mat-icon {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Item inteiro (garantia) */
+.mat-mdc-list-item {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Hover */
+.mat-mdc-list-item:hover {
+  background-color: #1e3a8a;
+}
+
+/* Item ativo */
+.mat-mdc-list-item.active {
+  background-color: #2563eb;
+}

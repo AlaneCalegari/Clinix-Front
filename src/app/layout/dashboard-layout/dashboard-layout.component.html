@@ -1,0 +1,62 @@
+<mat-sidenav-container class="layout-container">
+
+  <!-- MENU LATERAL -->
+  <mat-sidenav
+    mode="side"
+    [opened]="isMenuOpen"
+    class="sidenav">
+
+    <div class="logo">
+      <img src="assets/logo.jpeg" alt="Clinix" />
+    </div>
+
+   <mat-nav-list>
+
+  <a mat-list-item routerLink="dashboard" routerLinkActive="active">
+    <mat-icon matListIcon>dashboard</mat-icon>
+    <span matLine *ngIf="isMenuOpen">Dashboard</span>
+  </a>
+
+  <a mat-list-item routerLink="medicamentos" routerLinkActive="active">
+    <mat-icon matListIcon>medication</mat-icon>
+    <span matLine *ngIf="isMenuOpen">Medicamentos</span>
+  </a>
+
+  <a mat-list-item routerLink="users" routerLinkActive="active">
+    <mat-icon matListIcon>people</mat-icon>
+    <span matLine *ngIf="isMenuOpen">Usuários</span>
+  </a>
+
+</mat-nav-list>
+
+  </mat-sidenav>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <mat-sidenav-content>
+
+    <!-- HEADER -->
+    <mat-toolbar color="primary" class="toolbar">
+      <button mat-icon-button (click)="toggleMenu()">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <span class="spacer"></span>
+
+      <!-- Nome do usuário (vamos ligar depois) -->
+      <span class="user-name">{{ userName }}</span>
+
+
+      <button mat-icon-button (click)="logout()" aria-label="Sair">
+        <mat-icon>logout</mat-icon>
+      </button>
+
+    </mat-toolbar>
+
+    <!-- CONTEÚDO DINÂMICO -->
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

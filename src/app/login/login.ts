@@ -2,12 +2,11 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { AuthService } from '../auth/auth';
 
 @Component({
   selector: 'app-login',
@@ -26,51 +25,34 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 export class Login implements OnInit {
 
   loginForm!: FormGroup;
-  hidePassword: boolean = true;
-  errorMessage: string = '';
-
-  private apiUrl = 'http://localhost:8080/auth/login'; // substitua pela URL real da sua API
+  hidePassword = true;
+  errorMessage = '';
 
   constructor(
     private fb: FormBuilder,
-    private http: HttpClient,
+    private authService: AuthService,
     private router: Router
   ) {}
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
       username: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]]
+      password: ['', Validators.required]
     });
   }
 
-  onSubmit() {
-    if (this.loginForm.valid) {
-      const { username, password } = this.loginForm.value;
+  onSubmit(): void {
+    if (this.loginForm.invalid) return;
 
-      console.log('Formulário válido:', { username, password });
+    const { username, password } = this.loginForm.value;
 
-      // Chamada da API para validar usuário
-      this.http.post<{ token: string }>(this.apiUrl, { username, password })
-        .subscribe({
-          next: (res) => {
-            console.log('Login bem-sucedido:', res);
-
-            // Salva token localmente (opcional)
-            localStorage.setItem('token', res.token);
-
-            // Redireciona para o dashboard
-            this.router.navigate(['/dashboard']);
-          },
-          error: (err) => {
-            console.error('Erro ao logar:', err);
-            this.errorMessage = 'Usuário ou senha inválidos.';
-          }
-        });
-
-    } else {
-      console.log('Formulário inválido');
-      this.errorMessage = 'Preencha todos os campos corretamente.';
-    }
+    this.authService.login(username, password).subscribe({
+      next: () => {
+        this.router.navigate(['/dashboard']);
+      },
+      error: () => {
+        this.errorMessage = 'Usuário ou senha inválidos';
+      }
+    });
   }
 }

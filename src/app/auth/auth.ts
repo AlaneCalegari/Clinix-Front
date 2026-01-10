@@ -1,30 +1,29 @@
-// src/app/auth/auth.ts
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { tap, map } from 'rxjs/operators';
-import { Observable } from 'rxjs';
-
-interface LoginResponse {
-  token: string;
-}
+import { Observable, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:8080/auth/login';
-  private tokenKey = 'clinix_token';
+
+  private tokenKey = 'token';
+
+  // ajuste a URL se seu backend for diferente
+  private apiUrl = 'http://localhost:8080/auth';
 
   constructor(private http: HttpClient) {}
 
-  login(username: string, password: string): Observable<void> {
-    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, { username, password }).pipe(
-      tap(res => {
-        if (res && (res as any).token) {
-          localStorage.setItem(this.tokenKey, (res as any).token);
-        }
-      }),
-      map(() => void 0)
+  // 🔐 Login
+  login(username: string, password: string): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/login`, {
+      username,
+      password
+    }).pipe(
+      tap(response => {
+        // ajuste o nome se sua API retornar diferente
+        localStorage.setItem(this.tokenKey, response.token);
+      })
     );
   }
 
@@ -37,11 +36,10 @@ export class AuthService {
   }
 
   isLoggedIn(): boolean {
-    const t = this.getToken();
-    if (!t) return false;
-    return !this.isTokenExpired(t);
+    return !!this.getToken();
   }
 
+  // 🔓 Decodifica o JWT
   private parseJwt(token: string): any | null {
     try {
       const payload = token.split('.')[1];
@@ -51,10 +49,12 @@ export class AuthService {
     }
   }
 
-  private isTokenExpired(token: string): boolean {
+  // 👤 Retorna nome ou email do usuário logado
+  getUserName(): string {
+    const token = this.getToken();
+    if (!token) return '';
+
     const payload = this.parseJwt(token);
-    if (!payload || !payload.exp) return true;
-    const expiry = payload.exp * 1000;
-    return Date.now() > expiry;
+    return payload.sub || payload.username || '';
   }
 }

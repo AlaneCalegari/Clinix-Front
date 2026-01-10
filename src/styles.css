@@ -1,11 +1,11 @@
-/* Import do tema Angular Material */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
 
-/* Seus estilos atuais */
+
 html, body {
   height: 100%;
+  margin: 0;
 }
 
-body {
-  margin: 2.0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+mat-sidenav-container {
+  height: 100%;
 }

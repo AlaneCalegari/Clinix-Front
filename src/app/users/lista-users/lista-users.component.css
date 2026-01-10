@@ -1,0 +1,120 @@
+.lista-users-container {
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  font-family: 'Roboto', sans-serif;
+  transition: all 0.3s ease;
+  max-width: 1100px;
+  margin: 40px auto;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.header button {
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  color: white;
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+  transition: all 0.3s ease;
+}
+
+.header button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(25, 118, 210, 0.35);
+}
+
+/* Tabela */
+table.mat-elevation-z8 {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+/* Cabeçalho */
+th.mat-header-cell {
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  color: #fff;
+  font-weight: 600;
+  padding: 16px 12px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+/* Linhas */
+td.mat-cell {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+  color: #444;
+  transition: background 0.3s ease;
+}
+
+tr.mat-row:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tr.mat-row:hover td.mat-cell {
+  background-color: #f1f9ff;
+}
+
+/* Ações */
+.mat-column-acoes {
+  width: 150px;
+  min-width: 180px;
+  text-align: right;
+}
+
+td.mat-cell.mat-column-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-right: 24px !important;
+}
+
+/* Botões */
+button.mat-icon-button {
+  background: #f0f0f0;
+  border-radius: 10px;
+  padding: 10px;
+  transition: all 0.25s ease;
+  color: #555;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+button.mat-icon-button:hover {
+  background: linear-gradient(135deg, #42a5f5, #1976d2);
+  color: #fff;
+  transform: scale(1.25) translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Indicador de ativo */
+.ativo {
+  color: #0a7e07;
+  font-weight: bold;
+}
+
+.inativo {
+  color: #d32f2f;
+  font-weight: bold;
+}
